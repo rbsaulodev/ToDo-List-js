@@ -13,14 +13,19 @@
 
         <section class="task-form">
             <input type="hidden" id="taskId">
-            <input type="text" id="taskTitle" placeholder="Título da tarefa..." required>
-            <select id="taskStatus">
-                <option value="TODO">TODO</option>
-                <option value="DOING">DOING</option>
-                <option value="DONE">DONE</option>
-            </select>
-            <button id="btnSave" onclick="handleSave()">Adicionar Tarefa</button>
-            <button id="btnCancel" onclick="clearForm()" style="display:none;">Cancelar</button>
+            <div class="form-group">
+                <input type="text" id="taskTitle" placeholder="Título da tarefa..." required>
+                <textarea id="taskDescription" placeholder="Descrição detalhada..." rows="3" required></textarea>
+                <select id="taskStatus">
+                    <option value="TODO">TODO</option>
+                    <option value="DOING">DOING</option>
+                    <option value="DONE">DONE</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button id="btnSave" onclick="handleSave()">Adicionar Tarefa</button>
+                <button id="btnCancel" onclick="clearForm()" style="display:none;">Cancelar</button>
+            </div>
         </section>
 
         <section class="filters">
@@ -35,12 +40,12 @@
                 <thead>
                     <tr>
                         <th>Título</th>
+                        <th>Descrição</th>
                         <th>Status</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
-                <tbody id="taskTableBody">
-                    </tbody>
+                <tbody id="taskTableBody"></tbody>
             </table>
         </section>
     </div>

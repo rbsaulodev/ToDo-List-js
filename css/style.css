@@ -8,58 +8,80 @@ body {
 
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 800px;
     background: white;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-h1 { text-align: center; color: #333; }
+h1 { text-align: center; color: #333; margin-bottom: 20px; }
 
 .task-form {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
 }
 
-input, select, button {
-    padding: 10px;
+.form-group {
+    display: flex;
+    flex-direction: column; 
+    gap: 10px;
+}
+
+input, select, textarea, button {
+    padding: 12px;
     border: 1px solid #ddd;
     border-radius: 4px;
+    font-size: 1rem;
 }
 
-#taskTitle { flex-grow: 1; }
+textarea { resize: vertical; font-family: inherit; }
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
 
 button {
     cursor: pointer;
     background-color: #28a745;
     color: white;
     border: none;
-    transition: 0.3s;
+    font-weight: bold;
+    transition: background 0.3s;
 }
 
-button:hover { opacity: 0.8; }
+button:hover { background-color: #218838; }
 
 .filters {
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
 }
 
-.filters button { background-color: #007bff; font-size: 0.8rem; }
+.filters button { background-color: #007bff; }
+.filters button:hover { background-color: #0069d9; }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 10px;
 }
 
 th, td {
-    padding: 12px;
+    padding: 15px;
     text-align: left;
     border-bottom: 1px solid #eee;
 }
 
-.btn-edit { background-color: #ffc107; margin-right: 5px; }
+th { background-color: #f8f9fa; color: #555; }
+
+.btn-edit { background-color: #ffc107; color: #000; }
 .btn-delete { background-color: #dc3545; }

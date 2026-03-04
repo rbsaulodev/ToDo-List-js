@@ -8,6 +8,7 @@ let editId = null;
 // Metodos auxiliares
 function clearForm() {
     document.getElementById('taskTitle').value = '';
+    document.getElementById('taskDescription').value = '';
     document.getElementById('taskStatus').value = 'TODO';
     document.getElementById('btnSave').innerText = 'Adicionar Tarefa';
     document.getElementById('btnCancel').style.display = 'none';
@@ -16,14 +17,15 @@ function clearForm() {
 
 function handleSave() {
     const title = document.getElementById('taskTitle').value;
+    const description = document.getElementById('taskDescription').value;
     const status = document.getElementById('taskStatus').value;
 
-    if (!title) return alert("Digite um título!");
+    if (!title || !description) return alert("Preencha título e descrição!");
 
     if (editId === null) {
-        createTask(title, status);
+        createTask(title, description, status);
     } else {
-        updateTask(editId, title, status);
+        updateTask(editId, title, description, status);
     }
 
     clearForm();
@@ -34,18 +36,21 @@ function fillFormForEdit(id) {
     const task = tasks.find(t => t.id === id);
     if (task) {
         document.getElementById('taskTitle').value = task.title;
+        document.getElementById('taskDescription').value = task.description;
         document.getElementById('taskStatus').value = task.status;
         document.getElementById('btnSave').innerText = 'Atualizar';
         document.getElementById('btnCancel').style.display = 'inline-block';
         editId = id;
+        window.scrollTo(0, 0);
     }
 }
 
 // CRUD
-function createTask(title, status) {
+function createTask(title, description, status) {
     const newTask = {
         id: nextId++, 
         title,
+        description,
         status
     };
     tasks.push(newTask);
@@ -64,8 +69,9 @@ function renderTasks(filter = 'ALL') {
     filteredTasks.forEach(task => {
         const row = `
             <tr>
-                <td>${task.title}</td>
-                <td><strong>${task.status}</strong></td>
+                <td><strong>${task.title}</strong></td>
+                <td>${task.description}</td>
+                <td><small>${task.status}</small></td>
                 <td>
                     <button class="btn-edit" onclick="fillFormForEdit(${task.id})">Editar</button>
                     <button class="btn-delete" onclick="deleteTask(${task.id})">Excluir</button>
@@ -76,9 +82,9 @@ function renderTasks(filter = 'ALL') {
     });
 }   
 
-function updateTask(id, title, status) {
+function updateTask(id, title, description, status) {
     tasks = tasks.map(task => 
-        task.id === id ? { ...task, title, status } : task
+        task.id === id ? { ...task, title, description, status } : task
     );
 }
 
@@ -89,5 +95,4 @@ function deleteTask(id) {
     }
 }
 
-// Inicialização
 renderTasks();
